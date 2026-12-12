@@ -110,6 +110,11 @@ func TestDecodeVariantsAndQuirks(t *testing.T) {
 			want:  "A\x00\x00", file: "stripped.bin", mode: "644",
 		},
 		{
+			name:  "SMTP dot-stuffed 14-byte line",
+			input: "begin 644 dot.bin\n..*Y)/WF>U2BO9Q]$?_]D_\n`\nend\n",
+			want:  "\x2b\x92\x4f\xde\x67\xb5\x4a\x2b\xd9\xc7\xd1\x1f\xff\xd9", file: "dot.bin", mode: "644",
+		},
+		{
 			name:  "extra data after end is ignored",
 			input: "begin 644 stuff.txt\n" + encodedLine1 + "\n`\nend\ntrailing garbage\n",
 			want:  clear1, file: "stuff.txt", mode: "644",

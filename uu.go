@@ -225,6 +225,13 @@ func decodeLine(dst, line []byte) (int, error) {
 	if len(line) == 0 {
 		return 0, nil
 	}
+	// RFC 5321 / SEC EDGAR gateways dot-stuff lines beginning with '.' (length
+	// byte 14, normally 1 + 20 = 21 chars) into ".." (22 chars). A valid
+	// 14-byte line has 20 payload chars (a multiple of 4), never 21, so
+	// un-stuffing when len(line) == 22 is unambiguous.
+	if len(line) == 22 && line[0] == '.' && line[1] == '.' {
+		line = line[1:]
+	}
 	lenByte := line[0]
 	if lenByte == '`' || lenByte == ' ' {
 		return 0, nil
